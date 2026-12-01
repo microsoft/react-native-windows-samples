@@ -27,11 +27,18 @@ To upgrade this sample to the latest version of RNW:
     ```cmd
     npx @react-native-community/cli@latest init Calculator --template @react-native-community/template@latest --skip-git-init
     ```
-4. Add `yarn.lock` file to app directory (otherwise `yarn add react-native-windows@latest` will throw an error)
+4. Restore this sample's pinned Yarn release and configuration in the generated app:
+    ```cmd
+    cd Calculator
+    git restore --source=HEAD --worktree -- ../csharp/.yarn ../csharp/.yarnrc.yml
+    move ..\csharp\.yarn .
+    move ..\csharp\.yarnrc.yml .
+    rd ..\csharp
+    yarn install
+    ```
 
 5. Add Windows support:
     ```cmd
-    cd Calculator
     yarn add react-native-windows@latest
     npx @react-native-community/cli@latest init-windows --template old/uwp-cs-app --overwrite
     ```

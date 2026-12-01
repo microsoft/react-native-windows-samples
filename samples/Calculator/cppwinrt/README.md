@@ -28,9 +28,13 @@ To upgrade this sample to the latest version of RNW:
     npx @react-native-community/cli@latest init Calculator --template @react-native-community/template@latest --skip-git-init
     ```
 
-4. Add a lockfile to the calculator directory:
-    ```
+4. Restore this sample's pinned Yarn release and configuration in the generated app:
+    ```cmd
     cd Calculator
+    git restore --source=HEAD --worktree -- ../cppwinrt/.yarn ../cppwinrt/.yarnrc.yml
+    move ..\cppwinrt\.yarn .
+    move ..\cppwinrt\.yarnrc.yml .
+    rd ..\cppwinrt
     yarn install
     ```
 
