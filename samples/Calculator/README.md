@@ -7,13 +7,20 @@ It currently targets React Native Windows 0.77.
 ### Setup
 First, make sure you've met the [React Native Windows System Requirements](https://microsoft.github.io/react-native-windows/docs/rnw-dependencies).
 
-Then, within the csharp or cppwinrt folder, install the applications's dependencies. If you have `yarn` installed:
+Then, within the csharp or cppwinrt folder, install the application's dependencies using Node.js 22 LTS and the pinned Yarn 4.19.0:
 
 ```cmd
-yarn install
+yarn --version
+yarn install --immutable
 ```
 
-Otherwise, you can just use npm:
+An existing Yarn launcher delegates to the checked-in release. Without one,
+replace `yarn` with `node .yarn/releases/yarn-4.19.0.cjs`.
+Keep `.yarn` and `.yarnrc.yml` when copying an implementation folder.
+Use `yarn install` without `--immutable` for intentional dependency updates,
+and commit `yarn.lock`.
+
+Alternatively, you can use npm:
 
 ```cmd
 npm install

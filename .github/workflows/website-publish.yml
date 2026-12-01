@@ -22,8 +22,14 @@ jobs:
         echo "machine github.com login 53619745+rnbot password ${{ secrets.RNBOT_GH_TOKEN }}" > ~/.netrc
     - name: Git Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Setup Node.js
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: '22.22.0'
     - name: Yarn Install (Website)
-      run: yarn install --frozen-lockfile
+      run: |
+        test "$(yarn --version)" = "4.19.0"
+        yarn install --immutable
       working-directory: ./website
     - name: Publish to GitHub Pages
       env:

@@ -43,13 +43,8 @@ Function Compare-SemVer([string]$Left, [string]$Right) {
 }
 
 Function Upgrade-Package([string]$DependencyName, [string]$DependencyVersion) {
-    $yarnUpgradeCmd = "upgrade"
-    if (Test-Path ".yarn") {
-        $yarnUpgradeCmd = "up"
-    }
-
     Write-Host -NoNewline "Upgrading to $DependencyName@$DependencyVersion..."
-    yarn $yarnUpgradeCmd $DependencyName@$DependencyVersion | Out-Null
+    yarn up $DependencyName@$DependencyVersion | Out-Null
 
     if ($LastExitCode -ne 0) {
         Write-Host " failed."
@@ -84,24 +79,37 @@ Function Upgrade-RnwDevDependency([string]$RnwVersion, [string]$DependencyName) 
     Upgrade-Package $DependencyName $DependencyVersion
 }
 
+Function Get-LocalRnwVersion([string[]]$YarnWhy) {
+    $plainWhy = [regex]::Replace(($YarnWhy -join "`n"), '\x1B\[[0-?]*[ -/]*[@-~]', '')
+    $versions = @([regex]::Matches($plainWhy,
+        '(?m)(?:^|\s)react-native-windows@npm:(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)(?=::|\s|\[|\(|$)') |
+        ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
+    if ($versions.Count -eq 1) {
+        return $versions[0]
+    }
+}
+
 Write-Host "UpgradeSmokeTest -RnwVersion $RnwVersion"
 
 [string]$LocalRnwVersion = $null
 
 Write-Host "Determining local react-native-windows version from yarn why"
 
-$yarnWhy = & yarn why react-native-windows
-foreach($line in $yarnWhy) {
-    if ($line.StartsWith("=> Found")) {
-        $LocalRnwVersion = $line.Substring($line.IndexOf("@")+1).Trim("""")
-        break;
-    } elseif ($line.Contains("react-native-windows@npm:")) {
-        $LocalRnwVersion = $line.Substring($line.IndexOf(":")+1).Split(' ')[0]
-        break;
-    }
+$previousEnableColors = $env:YARN_ENABLE_COLORS
+try {
+    $env:YARN_ENABLE_COLORS = 'false'
+    $yarnWhy = & yarn why react-native-windows
+    $yarnWhyExitCode = $LastExitCode
+} finally {
+    $env:YARN_ENABLE_COLORS = $previousEnableColors
 }
+if ($yarnWhyExitCode -ne 0) {
+    Write-Host "Exiting, yarn why react-native-windows failed."
+    exit $yarnWhyExitCode
+}
+$LocalRnwVersion = Get-LocalRnwVersion $yarnWhy
 
-if ($LocalRnwVersion -eq $null) {
+if ([string]::IsNullOrEmpty($LocalRnwVersion)) {
     Write-Host "Exiting, unable to determine local react-native-windows version."
     exit 1
 }

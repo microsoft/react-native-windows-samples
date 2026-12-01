@@ -29,7 +29,8 @@ This repository contains React Native samples, components, and templates for Win
 
 ### Prerequisites
 - Follow [React Native Windows System Requirements](https://microsoft.github.io/react-native-windows/docs/rnw-dependencies)
-- Node.js and npm/yarn
+- Node.js 22 LTS and npm; the Yarn projects pin Yarn 4.19.0
+- Use Corepack or an existing Yarn launcher; `yarnPath` selects the checked-in release
 - Visual Studio with C++ and Windows development workloads
 - Windows SDK
 - React Native CLI: `@react-native-community/cli`
@@ -39,8 +40,14 @@ This repository contains React Native samples, components, and templates for Win
 **Setup a sample:**
 ```bash
 cd samples/[SampleName]/[Implementation]
-npm install  # or yarn install
+yarn --version  # 4.19.0
+yarn install --immutable
 ```
+
+Without a Yarn launcher, use `node .yarn/releases/yarn-4.19.0.cjs`
+in place of `yarn` from a sample or website root. Keep `.yarn` and
+`.yarnrc.yml` when copying a sample. Use `yarn install` when intentionally
+updating dependencies and commit the resulting `yarn.lock`.
 
 **Build and run:**
 ```bash

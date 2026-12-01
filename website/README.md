@@ -12,11 +12,17 @@ This website was created with [Docusaurus](https://v1.docusaurus.io/).
 
 # Get Started in 5 Minutes
 
-1. Make sure all the dependencies for the website are installed:
+Use Node.js 22 LTS. This site pins Yarn 4.19.0 in `packageManager` and
+includes the release selected by `.yarnrc.yml`. An existing Yarn launcher
+delegates to that release. If no launcher is installed, replace `yarn`
+in the commands below with `node .yarn/releases/yarn-4.19.0.cjs`.
+
+1. Install dependencies from the `website` directory:
 
 ```sh
 # Install dependencies
-$ yarn install
+$ yarn --version
+$ yarn install --immutable
 ```
 2. Run your dev server:
 
@@ -25,7 +31,12 @@ $ yarn install
 $ yarn start
 ```
 
-Any changes you make to the markdown files under `docs` will be visible in the `next` version of the docs, i.e. http://localhost:3000/react-native-windows/docs/next/getting-started
+Any changes you make to the markdown files under `docs` will be visible in the `next` version of the docs, i.e. http://localhost:3000/react-native-windows/v1/docs/next/getting-started
+
+CI uses `yarn install --immutable` to reject lockfile changes. When updating
+dependencies intentionally, run `yarn install` and commit `yarn.lock`.
+Keep `.yarn` and `.yarnrc.yml` when copying this site. The separate
+`websitev2` project uses npm.
 
 ## Directory Structure
 

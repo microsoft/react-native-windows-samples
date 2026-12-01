@@ -10,23 +10,29 @@ Write-Host "CheckUnbrokenExclusions"
 [string] $WebsiteRoot = Resolve-Path "$PSScriptRoot/../../website"
 
 $StartingLocation = Get-Location
-Set-Location -Path $WebsiteRoot
-
-Write-Host "Running fix-unbroken"
-$YarnOutput = yarn run fix-unbroken
-
-Write-Host "Checking no files have changed"
-$GitOutput = git status --porcelain=v1
-
 $ErrorCode = 0
 
-if ($GitOutput)
-{
-    $GitDiff = git diff
-    Write-Host $GitDiff
-    Write-Error "The website/.unbroken_exclusions file is out of sync. Please run 'yarn run fix-unbroken' in the website directory and commit the changes."
-    $ErrorCode = 1
+try {
+    Set-Location -Path $WebsiteRoot
+
+    Write-Host "Running fix-unbroken"
+    node fix-unbroken.js
+    $ErrorCode = $LastExitCode
+    if ($ErrorCode -eq 0) {
+        Write-Host "Checking no files have changed"
+        $GitOutput = git status --porcelain=v1
+        $ErrorCode = $LastExitCode
+
+        if ($GitOutput) {
+            $GitDiff = git diff
+            Write-Host $GitDiff
+            Write-Error "The website/.unbroken_exclusions file is out of sync. Please run 'node fix-unbroken.js' in the website directory and commit the changes."
+            $ErrorCode = 1
+        }
+    }
+}
+finally {
+    Set-Location -Path $StartingLocation
 }
 
-Set-Location -Path $StartingLocation
 exit $ErrorCode
