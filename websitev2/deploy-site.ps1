@@ -92,7 +92,7 @@ try {
     # --- Build v1 ---
     Write-Host "=== Building v1 website ===" -ForegroundColor Cyan
     Push-Location $websiteDir
-    yarn install --frozen-lockfile
+    yarn install --immutable
     yarn build
     Pop-Location
 

@@ -7,13 +7,20 @@ Currently this samples targets RNW 0.83
 ### Setup
 First, make sure you've met the [React Native Windows System Requirements](https://microsoft.github.io/react-native-windows/docs/rnw-dependencies).
 
-Then, within this folder, install the applications's dependencies. If you have `yarn` installed:
+Then, within this folder, install the application's dependencies using Node.js 22 LTS and the pinned Yarn 4.19.0:
 
 ```cmd
-yarn install
+yarn --version
+yarn install --immutable
 ```
 
-Otherwise, you can just use npm:
+An existing Yarn launcher delegates to the checked-in release. Without one,
+replace `yarn` with `node .yarn/releases/yarn-4.19.0.cjs`.
+Keep `.yarn` and `.yarnrc.yml` when copying this folder.
+Use `yarn install` without `--immutable` for intentional dependency updates,
+and commit `yarn.lock`.
+
+Alternatively, you can use npm:
 
 ```cmd
 npm install
@@ -48,8 +55,13 @@ To upgrade this sample to the latest version of RNW:
         npx --yes @react-native-community/cli@latest init CalculatorFabric --template @react-native-community/template@latest --skip-git-init
     ```
 4. Add Windows support:
+    Restore this sample's pinned Yarn release and configuration in the generated app:
     ```cmd
     cd CalculatorFabric
+    git restore --source=HEAD --worktree -- ../fabric/.yarn ../fabric/.yarnrc.yml
+    move ..\fabric\.yarn .
+    move ..\fabric\.yarnrc.yml .
+    rd ..\fabric
     yarn add react-native-windows@latest
     npx @react-native-community/cli init-windows --template cpp-app --overwrite --logging
     ```

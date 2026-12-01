@@ -2,6 +2,12 @@
 
 node_modules
 
+**/.yarn/cache/
+**/.yarn/install-state.gz
+**/.yarn/unplugged/
+**/.yarn/build-state.yml
+.pnp.*
+
 lib/core/metadata.js
 lib/core/MetadataBlog.js
 

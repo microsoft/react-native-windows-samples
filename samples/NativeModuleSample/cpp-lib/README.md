@@ -8,12 +8,20 @@ See [../README.md](../README.md) for more details of this sample.
 
 First, make sure you've met the [React Native Windows System Requirements](https://microsoft.github.io/react-native-windows/docs/rnw-dependencies).
 
-Then, install the module's dependencies with yarn and build the TypeScript:
+Use Node.js 22 LTS and the pinned Yarn 4.19.0 to install the module's dependencies and build the TypeScript:
 
 ```cmd
-yarn install
+yarn --version
+yarn install --immutable
 yarn prepare
 ```
+
+An existing Yarn launcher delegates to the checked-in release. Without one,
+replace `yarn` with `node .yarn/releases/yarn-4.19.0.cjs`.
+Copy the whole library root, including `.yarn`, `.yarnrc.yml`, and `example`,
+to preserve the release and workspace configuration.
+For intentional dependency updates, use `yarn install` without `--immutable`
+and commit `yarn.lock`. The `example` app shares the library's install.
 
 ### Run
 

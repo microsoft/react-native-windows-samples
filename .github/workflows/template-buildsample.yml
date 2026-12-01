@@ -57,7 +57,7 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
-        node-version: '22.14.0'
+        node-version: '22.22.0'
 
     - name: Gather environment info
       run: npx envinfo
@@ -70,7 +70,13 @@ jobs:
       working-directory: ..\..\src
 
     - name: Yarn install
-      run: yarn install --frozen-lockfile
+      # Registry bin-path normalization differences can cause false lockfile changes
+      # during hardened metadata refresh; keep resolution validation enabled.
+      env:
+        YARN_ENABLE_HARDENED_MODE: '0'
+      run: |
+        if ((yarn --version) -ne '4.19.0' -or $LASTEXITCODE -ne 0) { throw 'Expected Yarn 4.19.0' }
+        yarn install --immutable --check-resolutions
       working-directory: ..\..\src
 
     - name: Codegen check
