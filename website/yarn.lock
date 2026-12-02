@@ -2256,7 +2256,7 @@ __metadata:
     postcss: "npm:^7.0.32"
     postcss-value-parser: "npm:^4.1.0"
   bin:
-    autoprefixer: ./bin/autoprefixer
+    autoprefixer: bin/autoprefixer
   checksum: 10c0/9b2688cd0ef7252ae1a565ca935a83ddd5c38b9b4c7bf895f36d88e91dbc36d2e7ccb2d34270e436498d8f372d7320a83af6ceb5d1c3bff8f8cbeb6ff33ac837
   languageName: node
   linkType: hard
@@ -2558,7 +2558,7 @@ __metadata:
     escalade: "npm:^3.0.2"
     node-releases: "npm:^1.1.61"
   bin:
-    browserslist: ./cli.js
+    browserslist: cli.js
   checksum: 10c0/aacba943106bc58f1a3ccfa1bbb04af90f34fb492248d3111ca85368cfcdd09575783fa81d695b0ff67856eacd6970758bfe7fa456eec00afae01487800fd8f8
   languageName: node
   linkType: hard
@@ -3822,13 +3822,13 @@ __metadata:
     tree-node-cli: "npm:^1.2.5"
     truncate-html: "npm:^1.0.3"
   bin:
-    docusaurus-build: ./lib/build-files.js
-    docusaurus-examples: ./lib/copy-examples.js
-    docusaurus-publish: ./lib/publish-gh-pages.js
-    docusaurus-rename-version: ./lib/rename-version.js
-    docusaurus-start: ./lib/start-server.js
-    docusaurus-version: ./lib/version.js
-    docusaurus-write-translations: ./lib/write-translations.js
+    docusaurus-build: lib/build-files.js
+    docusaurus-examples: lib/copy-examples.js
+    docusaurus-publish: lib/publish-gh-pages.js
+    docusaurus-rename-version: lib/rename-version.js
+    docusaurus-start: lib/start-server.js
+    docusaurus-version: lib/version.js
+    docusaurus-write-translations: lib/write-translations.js
   checksum: 10c0/e1edb3d3155e9845975a0501120cdc65db04bed0431808372611168ef08ca3ac5d62cd8c5dd9191efa6b03bab1e76745373fd9c38d5aaf8d46571a96747f114a
   languageName: node
   linkType: hard
@@ -4613,7 +4613,7 @@ __metadata:
   dependencies:
     strnum: "npm:^1.0.5"
   bin:
-    fxparser: ./src/cli/cli.js
+    fxparser: src/cli/cli.js
   checksum: 10c0/1c19e183b5ee93bea9b24e1ddb0aed8564b273c6106af622b1c11ff8eb1fc8d2033cd7a0cb68976a5f3e05d1cbf0a0026e6f300f904be0bc854ff896dbdf38d2
   languageName: node
   linkType: hard
@@ -8767,7 +8767,7 @@ __metadata:
     argparse: "npm:^1.0.10"
     autolinker: "npm:^3.11.0"
   bin:
-    remarkable: ./bin/remarkable.js
+    remarkable: bin/remarkable.js
   checksum: 10c0/e2c23bfd2e45234110bc3220e44fcac5e4a8199691ff6959d9cd0bac34ffca2f123d3913946cbef517018bc8e5ab00beafc527a04782b7afbe5e9706d1c0c77a
   languageName: node
   linkType: hard
@@ -8852,7 +8852,7 @@ __metadata:
     path-parse: "npm:^1.0.7"
     supports-preserve-symlinks-flag: "npm:^1.0.0"
   bin:
-    resolve: ./bin/resolve
+    resolve: bin/resolve
   checksum: 10c0/07e179f4375e1fd072cfb72ad66d78547f86e6196c4014b31cb0b8bb1db5f7ca871f922d08da0fbc05b94e9fd42206f819648fa3b5b873ebbc8e1dc68fec433a
   languageName: node
   linkType: hard
@@ -8866,7 +8866,7 @@ __metadata:
     path-parse: "npm:^1.0.7"
     supports-preserve-symlinks-flag: "npm:^1.0.0"
   bin:
-    resolve: ./bin/resolve
+    resolve: bin/resolve
   checksum: 10c0/8dac5b33a1f9f241500fcaf42f9033cdcaf3738c908a60a50a976ff2f6129063cbc5368b4092e42d2d264ad22aa94aaff207f3efa8d0185c68454439b11a1973
   languageName: node
   linkType: hard
@@ -8879,7 +8879,7 @@ __metadata:
     path-parse: "npm:^1.0.7"
     supports-preserve-symlinks-flag: "npm:^1.0.0"
   bin:
-    resolve: ./bin/resolve
+    resolve: bin/resolve
   checksum: 10c0/4bc6de64a713422234e0e773bff296767d77d6e545b98042ff90a796d356f2b131853f4fa1d54e2c415aa6efa6dc2eed5b3f501f63164f834619fda900e33b8e
   languageName: node
   linkType: hard
@@ -8893,7 +8893,7 @@ __metadata:
     path-parse: "npm:^1.0.7"
     supports-preserve-symlinks-flag: "npm:^1.0.0"
   bin:
-    resolve: ./bin/resolve
+    resolve: bin/resolve
   checksum: 10c0/bc58ee02e647a4250453eeb067796bdc087f6a89d4d5780bfe479f402ec11b9461babc155a6452020b56f3845cf49b1afd9c95fe3fc8347cba6567aa9b10c106
   languageName: node
   linkType: hard
@@ -9064,8 +9064,8 @@ __metadata:
   dependencies:
     commander: "npm:^2.8.1"
   bin:
-    seek-bunzip: ./bin/seek-bunzip
-    seek-table: ./bin/seek-bzip-table
+    seek-bunzip: bin/seek-bunzip
+    seek-table: bin/seek-bzip-table
   checksum: 10c0/e4019e4498bb725ff855603595c4116ca003674b13d29cb9ed9891b2ceec884ccf7c1cb5dba0d6b50fe6ce760a011078f5744efb79823f4ddb9decb1571e9912
   languageName: node
   linkType: hard
@@ -9090,7 +9090,7 @@ __metadata:
   version: 5.7.2
   resolution: "semver@npm:5.7.2"
   bin:
-    semver: ./bin/semver
+    semver: bin/semver
   checksum: 10c0/e4cf10f86f168db772ae95d86ba65b3fd6c5967c94d97c708ccb463b778c2ee53b914cd7167620950fc07faf5a564e6efe903836639e512a1aa15fbc9667fa25
   languageName: node
   linkType: hard
@@ -9099,7 +9099,7 @@ __metadata:
   version: 6.3.1
   resolution: "semver@npm:6.3.1"
   bin:
-    semver: ./bin/semver.js
+    semver: bin/semver.js
   checksum: 10c0/e3d79b609071caa78bcb6ce2ad81c7966a46a7431d9d58b8800cfa9cb6a63699b3899a0e4bcce36167a284578212d9ae6942b6929ba4aa5015c079a67751d42d
   languageName: node
   linkType: hard
@@ -9253,7 +9253,7 @@ __metadata:
     interpret: "npm:^1.0.0"
     rechoir: "npm:^0.6.2"
   bin:
-    shjs: ./bin/shjs
+    shjs: bin/shjs
   checksum: 10c0/feb25289a12e4bcd04c40ddfab51aff98a3729f5c2602d5b1a1b95f6819ec7804ac8147ebd8d9a85dfab69d501bcf92d7acef03247320f51c1552cec8d8e2382
   languageName: node
   linkType: hard
@@ -9548,6 +9548,10 @@ __metadata:
     jsbn: "npm:~0.1.0"
     safer-buffer: "npm:^2.0.2"
     tweetnacl: "npm:~0.14.0"
+  bin:
+    sshpk-conv: bin/sshpk-conv
+    sshpk-sign: bin/sshpk-sign
+    sshpk-verify: bin/sshpk-verify
   checksum: 10c0/e516e34fa981cfceef45fd2e947772cc70dbd57523e5c608e2cd73752ba7f8a99a04df7c3ed751588e8d91956b6f16531590b35d3489980d1c54c38bebcd41b1
   languageName: node
   linkType: hard
@@ -9994,8 +9998,8 @@ __metadata:
     fast-folder-size: "npm:1.6.1"
     pretty-bytes: "npm:^5.6.0"
   bin:
-    tree: ./bin/tree.js
-    treee: ./bin/tree.js
+    tree: bin/tree.js
+    treee: bin/tree.js
   checksum: 10c0/b14e755dfabdf205bc2443953d34d4e1f75a3d283af755bd4658b13d4987c17064c78ed0f8b1fe0d9e7ea61f6912d43c5dbf2bf1c71f28d24a94ca8d516e014c
   languageName: node
   linkType: hard

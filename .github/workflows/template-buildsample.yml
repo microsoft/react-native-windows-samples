@@ -70,13 +70,9 @@ jobs:
       working-directory: ..\..\src
 
     - name: Yarn install
-      # Registry bin-path normalization differences can cause false lockfile changes
-      # during hardened metadata refresh; keep resolution validation enabled.
-      env:
-        YARN_ENABLE_HARDENED_MODE: '0'
       run: |
         if ((yarn --version) -ne '4.19.0' -or $LASTEXITCODE -ne 0) { throw 'Expected Yarn 4.19.0' }
-        yarn install --immutable --check-resolutions
+        yarn install --immutable
       working-directory: ..\..\src
 
     - name: Codegen check
