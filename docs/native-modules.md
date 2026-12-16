@@ -81,7 +81,7 @@ Modules should have a definition defined in a typed dialect of JavaScript (eithe
 
 There are two requirements the file containing this specification must meet:
 
-- The file **must** be named `Native<MODULE_NAME>`, with a `.js` or `.jsx` extension when using Flow, or a `.ts`, or `.tsx` extension when using TypeScript.
+- The file **must** be named `Native<MODULE_NAME>`, with a `.js` extension when using Flow, or a `.ts` extension when using TypeScript. Do not use `.jsx` or `.tsx` extensions for specification files: codegen does not generate files for them.
 - The file **must** export a `TurboModuleRegistrySpec` object.
 
 Example Specification file `NativeFancyMath.ts`:
